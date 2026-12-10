@@ -8,11 +8,11 @@ The goal for this week’s session is to introduce you to a type of spatial mode
 
 ## Learning outcomes
 
-In this tutorial we will be using last week's on the house price dataset in London, alongside the social-risk factor variables such as public transport accessibility (PTA), average income and socioeconomic deprivation (IMD) to see how their association with house prices vary across space. This will be achieved using the GWR model.
+In this tutorial we will use last week's house price dataset in London, alongside the social-risk factor variables such as public transport accessibility (PTA), average income and socioeconomic deprivation (IMD) to see how their associations with house prices vary across space. This will be achieved using the GWR model.
 
 ## Datasets & setting up the work directory 
 
-We will be using the data from last week. You should have already downloaded all this data for last week's practical lesson - if you have not done so already you can access them by [**clicking here**](https://github.com/UCLPG-MSC-SGDS/GEOG0114/raw/main/Week%209%20-%20Dataset.zip).
+We will be using the data from last week. You should have already downloaded all this data for last week's practical. If you still need the data, you can download them by [**clicking here**](https://github.com/UCLPG-MSC-SGDS/GEOG0114/raw/main/Week%209%20-%20Dataset.zip).
 
 ### Installing packages
 
@@ -115,7 +115,7 @@ spatialdatafile <- merge(lsoa.shp, data.london, by.x = "LSOACODE", by.y = "LSOAC
 
 ### Obtaining the residuals from a non-spatial model
 
-The GWR is a spatial regression model akin to the lag and error models taught last week. Similarly, in order to implement a GWR, we need to first test the residuals for evidence of spatial autocorrelation. To do this, we must first run a linear regression model get the residuals.
+The GWR is a spatial regression model akin to the lag and error models taught last week. Similarly, in order to implement a GWR, we need to first test the residuals for evidence of spatial autocorrelation. To do this, we must first fit a linear regression model to obtain the residuals.
 
 Recall from last week, we can do this for the log-transformed `house price` against the independent variables (i.e., income, deprivation and accessibility) using the `lm()` function:
 
@@ -153,7 +153,7 @@ F-statistic:  6189 on 3 and 4964 DF,  p-value: < 2.2e-16
 
 For interpretation of the above global coefficients see last week's practical!
 
-You can check if presence of **multicollinearity** among the independent variable by using the `vif()` to ensure the independent variables are not co-linear with each other by ensuring their **Variance Inflation Factor (VIF)** is less than 10. If it exceeds 10, then those variables will have to be discarded from the model, and such regression will need to be re-run again without those discarded variables.
+You can check for **multicollinearity** among the independent variables by using the `vif()` to ensure the independent variables are not co-linear with each other by checking that each **variance inflation factor (VIF)** is less than 10. If it exceeds 10, then those variables will have to be discarded from the model, and such regression will need to be re-run again without those discarded variables.
 
 ```{r, eval = FALSE}
 vif(modelMLR)
@@ -233,7 +233,7 @@ The Moran’s I value is `0.475`, which is a statistically significant value (i.
 
 ## Geographically Weighted Regression (GWR)
 
-GWR overcomes the limitation of the the **standard linear**, and **spatial lag and error regression models** of generating a global set of estimates. The basic idea behind GWR is to examine the way in which the relationships between a dependent variable and a set of predictors might vary over space. As explained in the lecture, the GWR operates by moving a search window from one regression point to the next, working sequentially through all the existing regression points in the dataset. A set of regions is then defined around each regression point and within the search window. A regression model is then fitted to all data contained in each of the identified regions around a regression point, with data points closer to the sample point being weighted more heavily than are those farther away. This process is repeated for all samples points in the dataset. For a data set of 4968 observations GWR will fit 4968 weighted regression models. The resulting local estimates can then be mapped at the locations of the regression points to view possible variations in the relationships between variables.
+GWR overcomes the limitation of the **standard linear**, and **spatial lag and error regression models** of generating a global set of estimates. The basic idea behind GWR is to examine the way in which the relationships between a dependent variable and a set of predictors might vary over space. As explained in the lecture, the GWR operates by moving a search window from one regression point to the next, working sequentially through all the existing regression points in the dataset. A set of regions is then defined around each regression point and within the search window. A regression model is then fitted to all data contained in each of the identified regions around a regression point, with data points closer to the sample point being weighted more heavily than are those farther away. This process is repeated for all samples points in the dataset. For a data set of 4968 observations GWR will fit 4968 weighted regression models. The resulting local estimates can then be mapped at the locations of the regression points to view possible variations in the relationships between variables.
 
 ### Preparing the data for GWR analysis
 
@@ -248,7 +248,7 @@ spatialdatafile <- cbind(spatialdatafile, st_coordinates(spatialdatafile))
 
 ### Fitting a GWR using `gwr.sel()` and `gwr()`
 
-Let demonstrate with an example using the **Adaptive Bandwidth**, which is the preferred approach since the algorithm will compute and specify the adaptive kernel that involves using varying bandwidth to define a region around regression points - instead of using some **Fixed Bandwidth**.
+Let us demonstrate with an example using the **Adaptive Bandwidth**, which is the preferred approach since the algorithm will compute and specify the adaptive kernel that involves using varying bandwidth to define a region around regression points - instead of using some **Fixed Bandwidth**.
 
 Let's find the optimal bandwidth using the **Adaptive Bandwidth** approach using `gwr.sel()` function:
 
@@ -407,7 +407,7 @@ Output from the above `summary()` function:
 **INTEPRETATION:** There is spatial variability in the relationship between our variable socioeconomic deprivation (transformed) and averaged house price (transformed) in London. The GWR outputs reveals that local coefficients range from a minimum value of `-0.946` to a maximum value of `1.085`, indicating that one percentage point increase in the levels of deprivation in LSOAs of London is associated with a reduction of `0.946%` in house prices in some LSOAs and (weirdly) an increase of `1.085%` in others. Broadly, the relationship are opposing.
 :::
 
-Now, while the above map offer some valuable insights to understand the spatial pattering of relationships, they do not identify whether these associations are **statistically significant**. They may or may not be. Roughly, for a sample that is sufficiently large - if take a coefficient estimate and divide it by its corresponding standard error to get an absolute value (i.e., t-score) that exceeds either `-1.96` or `+1.96`, then it is statistically significant.
+While the map above offers some valuable insights to understand the spatial patterning of relationships, it does not show whether these associations are **statistically significant**. They may or may not be. Roughly, for a sufficiently large sample, if you take a coefficient estimate and divide it by its corresponding standard error to get an absolute value (i.e., t-score) that exceeds either `-1.96` or `+1.96`, then it is statistically significant.
 
 We can easily compute estimates to determine significance:
 
@@ -420,7 +420,7 @@ lsoa_result_gwr$significant <- cut(lsoa_result_gwr$tstatIMD,
                                    labels = c("Reduction: Significant", "Not Significant", "Increase: Significant"))
 ```
 
-Now, let us report which relationship are significant or not by mapping the significance categories using the code:
+Now, let us report which relationships are statistically significant by mapping the significance categories using the code:
 
 ```{r eval=FALSE}
 tm_shape(lsoa_result_gwr) +

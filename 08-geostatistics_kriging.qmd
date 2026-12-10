@@ -4,23 +4,23 @@ title: "Week 6: Geostatistics using Kriging"
 
 # Introduction
 
-Today, we will learn how to perform **semivariogram** analysis which can be used to create continuous predictive maps based on spatial interpolation technique called **Kriging**. In this session, we will investigate spatial variation in outcomes that are, in theory, **spatially continuous**; for example, the concentrations of ambient air pollutants such as Sulphur dioxide ($SO_{2}$) (a toxic gas emitted from sulphur rich fuels (i.e., coal, oil or diesel) when burnt) which can be present anywhere but in practice are only measured at specified point locations, such as air quality monitoring stations.
+Today, we will learn how to perform **semivariogram** analysis which can be used to create continuous predictive maps using a spatial interpolation technique called **Kriging**. In this session, we will investigate spatial variation in outcomes that are, in theory, **spatially continuous**; for example, the concentrations of ambient air pollutants such as Sulphur dioxide ($SO_{2}$) (a toxic gas emitted from sulphur rich fuels (i.e., coal, oil or diesel) when burnt) which can be present anywhere but in practice are only measured at specified point locations, such as air quality monitoring stations.
 
-We will assess for the presence of spatial autocorrelation using **semivariogram** which is distance-based, which describes the correlation of a variable with itself through geographic space. Here, a **Positive Autocorrelation** exists when measurements close to one another are alike than they would be due to chance or through random sampling. The presence of autocorrelation for spatially continuous phenomena can be established by using **semivariograms**.
+We will assess for the presence of spatial autocorrelation using **semivariogram** which is distance-based, which describes the correlation of a variable with itself through geographic space. Here, a **Positive Autocorrelation** exists when measurements close to one another are more alike than they would be due to chance or through random sampling. The presence of autocorrelation for spatially continuous phenomena can be established by using **semivariograms**.
 
-Estimates from a semivariogram can be are used from model construction for spatial interpolation across a study area, whereby values at unsampled locations are predicted from neighbouring sites. A popular form of interpolation, which is based on the spatial attribute's outcome variable, is known as **Kriging** (a technique named after a South African engineer, Danie G. Krige (1919 to 2013)).
+Estimates from a semivariogram can be used to construct a model for spatial interpolation across a study area, whereby values at unsampled locations are predicted from neighbouring sites. A popular form of interpolation, which is based on the spatial attribute's outcome variable, is known as **Kriging** (a technique named after a South African engineer, Danie G. Krige (1919 to 2013)).
 
 ## Learning objectives 
 
-The US Environmental Agency have positioned air quality monitors for surveillance of over 100 different types of pollutants that exist as toxic gases, particulates and heavy metals. For **Sulphur Dioxide** ($SO_{2}$), there are 458 active air monitors that takes hourly readings for concentrations of $SO_{2}$ (in parts per billion (pbb)). An annual estimate for $SO_{2}$ was calculated for each station at its location. Car usage, urbanisation and social economic deprivation, alongside of other anthropogenic activities such as coal burning, across the USA increases the risk of elevated pollution of $SO_{2}$.
+The US Environmental Agency has positioned air quality monitors for surveillance of over 100 different types of pollutants that exist as toxic gases, particulates and heavy metals. For **Sulphur Dioxide** ($SO_{2}$), there are 458 active air monitors that take hourly readings for concentrations of $SO_{2}$ (in parts per billion (pbb)). An annual estimate for $SO_{2}$ was calculated for each station at its location. Car usage, urbanisation and social economic deprivation, alongside of other anthropogenic activities such as coal burning, across the USA increases the risk of elevated pollution of $SO_{2}$.
 
-Using geostatistical methods and taking into account of **car usage, urbanisation and levels of deprivation** - what areas in USA have higher concentrations of $SO_{2}$ exceeding the annual average of 40 ppb which is a national safety limit for cause of concern?
+Using geostatistical methods and taking into account **car usage, urbanisation and levels of deprivation** - what areas in USA have higher concentrations of $SO_{2}$ exceeding the annual average of 40 ppb which is a national safety limit for cause of concern?
 
 Let's use Kriging to find out!
 
 ## Datasets & setting up the work directory 
 
-Before you begin do make sure to download all data by [**clicking here**](https://github.com/UCLPG-MSC-SGDS/GEOG0114/raw/main/Week%206%20-%20Dataset.zip). Create a folder on called "**Week 6**" within your "**GEOG0114**" folder stored in the desktop of your personal computer. Make sure to extract all data from the zip folder and store it into "**Week 6**" folder. Open a new R script and set the work directory to **Week 6's** folder.
+Before you begin, download the data by [**clicking here**](https://github.com/UCLPG-MSC-SGDS/GEOG0114/raw/main/Week%206%20-%20Dataset.zip). Create a folder called "**Week 6**" within your "**GEOG0114**" folder stored on the desktop of your personal computer. Make sure to extract the files from the ZIP archive into the "**Week 6**" folder. Open a new R script and set the working directory to **Week 6's** folder.
 
 For Windows, the work directory will be:
 ```{r, eval = FALSE}
@@ -49,7 +49,7 @@ library("raster")
 library("sp")
 ```
 
-The above packages `sf`, `tmap`, `raster` & `sp`  should have been installed in the previous session(s). We will need to install the following package:
+The above packages `sf`, `tmap`, `raster` & `sp`  should have been installed in previous sessions. We will need to install the following package:
 
 - `gstat`: provides functions for univariable and multivariable geostatistical analysis.
 - `geoR`: provides additional functions for geostatistical and variogram analysis.
@@ -152,7 +152,7 @@ Two important assumptions of a basic semivariogram are that the spatial process 
 locations; and ii.) **isotropic**, spatial autocorrelation is the same in every direction. If the autocorrelation differs by direction, it is termed as **anisotropic**.
 :::
 
-To be used in Kriging, a semivariogram plot (akin to the above image) must be generated to estimate the 3 parameters (i.e., sill, nugget & range) from the points termed **experimental** or **empirical semivariogram**. These are used as initial values to fit a **modeled** or **theoretical semivariogram** which can be in one of three major forms:
+To use kriging, a semivariogram plot (akin to the above image) must be generated to estimate the 3 parameters (i.e., sill, nugget & range) from the points termed **experimental** or **empirical semivariogram**. These are used as initial values to fit a **modeled** or **theoretical semivariogram** which can be in one of three major forms:
 
 1. Gaussian Model (Left)
 2. Spherical Model (Center)
@@ -241,7 +241,7 @@ plot(SO2_emp.variogram, gau_SO2_emp.variogram, main  = "Gaussian model (Nug: 12.
 knitr::include_graphics('images/general/week6/image2_5.png', error = FALSE) 
 ```
 
-By eyeballing the images - it difficult to discern whether the exponential or spherical model provides a better fit to the empirical semivariogram. We can use the `fit.variogram()` function to determine which is the best model amongst them. 
+By eyeballing the images - it is difficult to discern whether the exponential or spherical model provides a better fit to the empirical semivariogram. We can use the `fit.variogram()` function to determine which is the best model amongst them.
 
 ```{r, eval=FALSE}
 # select the best model
@@ -256,14 +256,14 @@ knitr::include_graphics('images/general/week6/image2_3.png', error = FALSE)
 ```
 
 :::{.callout-note}
-**IMPORTANT NOTES**: The interpretation is as follows: the `nugget` in the exponential model is smaller than the other proposed models. It is small which is also an indication of evidence of larger spatial dependence in the concentrations for $SO_{2}$ across sampling sites in USA; A separation distance with values beyond `296255m` (where it curve starts to plateau) and beyond the semivariance's threshold where it flat lines (sill of `59.5` (i.e., `55.9 + 3.6`)) - there should expect that the spatial autocorrelation in the observed levels of $SO_{2}$ are not present anymore.
+**IMPORTANT NOTES**: The interpretation is as follows: the `nugget` in the exponential model is smaller than the other proposed models. It is small which is also an indication of evidence of larger spatial dependence in the concentrations for $SO_{2}$ across sampling sites in the USA; A separation distance with values beyond `296255m` (where it curve starts to plateau) and beyond the semivariance's threshold where it flat lines (sill of `59.5` (i.e., `55.9 + 3.6`)) - there should expect that the spatial autocorrelation in the observed levels of $SO_{2}$ are not present anymore.
 :::
 
 ## Kriging modelling (null)
 
 ### Building a blank raster template
 
-Let us create a template raster for interpolation. The extent of the raster template should based on the points. We are going to make the resolution of grid be at 5000m by 5000m (5km by 5km) accordingly.
+Let us create a template raster for interpolation. Use the points to define the extent of the raster template. Set the grid resolution to 5,000 m by 5,000 m (5 km by 5 km).
 
 ```{r eval=FALSE}
 RasterTemplate <- raster(datafile_sp_prj)
@@ -504,7 +504,7 @@ knitr::include_graphics('images/general/week6/image3_4.png', error = FALSE)
 ```
 
 :::{.callout-note}
-The above example was a null model. We can include risk factors as adjustments for the prediction. The below code shows you how to incorporate other variables in the analysis. We will use the other raster data sets for urbanisation, deprivation and car usage as adjustments in the Kriging model.
+The above example was a null model. We can include risk factors as adjustments for the prediction. The below code shows you how to incorporate other variables in the analysis. We will use the other raster datasets for urbanisation, deprivation and car usage as adjustments in the Kriging model.
 :::
 
 ## Demonstrations of Kriging regression model

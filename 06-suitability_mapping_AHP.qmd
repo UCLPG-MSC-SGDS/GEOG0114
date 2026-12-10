@@ -6,17 +6,17 @@ title: "Week 4: Multi-Decision Criteria Analysis"
 
 ## Introduction 
 
-Now, with the proliferation of open spatial dataset, risk models derived from environmental, sociodemographic and topological factors are becoming increasingly available for open research. Such models have broadly shown to be useful in delineating geographical areas of risk or suitability for a certain outcomes. Today, we are going to explore this qualitatively using a knowledge-driven approach. 
+Now, with the proliferation of open spatial datasets, risk models derived from environmental, sociodemographic and topological factors are becoming increasingly available to researchers. Such models have been shown to be useful in delineating geographical areas of risk or suitability for a particular outcome. Today, we are going to explore this qualitatively using a knowledge-driven approach.
 
 ### Learning outcomes 
 
-To provide an introductory overview to the applicability of knowledge-driven methods, in particular, we are going to learn the **Multi-Criteria Decision Approach (MCDA)** which is a method that use decision rules from existing knowledge to identify areas potential suitability for an outcome. It is especially useful in data-sparse situations, or when for the first time exploring the potential geographical limits of certain outcome.
+To provide an introductory overview to the applicability of knowledge-driven methods, in particular, we are going to learn the **Multi-Criteria Decision Approach (MCDA)** which is a method that uses decision rules from existing knowledge to identify potentially suitable areas for an outcome. It is especially useful in data-sparse situations, or when for the first time exploring the potential geographical limits of certain outcome.
 
-For instance, using modest number of raster layers such as population density, urbanisation, approximating to street segments, house prices and deprivation; it is possible to combine such information so to determine regions for which crime events such as burglaries are likely to occur, or suitable in that matter. This approach has been widely used in a number of disciplines over the last decades, and has gained prominence in public health related fields such as vector-borne disease prevention, and disaster sciences such as landslides. We will learn how to apply these methods to the two context.
+For instance, using a modest number of raster layers such as population density, urbanisation, approximating to street segments, house prices and deprivation; it is possible to combine such information so to determine regions for which crime events such as burglaries are likely to occur, or suitable in that matter. This approach has been widely used in a number of disciplines over the last decades, and has gained prominence in public health related fields such as vector-borne disease prevention, and disaster sciences such as landslides. We will learn how to apply these methods to the two context.
 
 ### Datasets & setting up the work directory 
 
-Before you begin do make sure to download all data by [**clicking here**](https://github.com/UCLPG-MSC-SGDS/GEOG0114/raw/main/Week%204%20-%20Dataset.zip). Create a folder on called "**Week 4**" within your "**GEOG0114**" folder stored in the desktop of your personal computer. Make sure to extract all data from the zip folder and store it into "**Week 4**" folder. Open a new R script and set the work directory to **Week 4's** folder.
+Before you begin, download the data by [**clicking here**](https://github.com/UCLPG-MSC-SGDS/GEOG0114/raw/main/Week%204%20-%20Dataset.zip). Create a folder called "**Week 4**" within your "**GEOG0114**" folder stored on the desktop of your personal computer. Make sure to extract the files from the ZIP archive into the "**Week 4**" folder. Open a new R script and set the working directory to **Week 4's** folder.
 
 For Windows, the work directory will be:
 ```{r, eval = FALSE}
@@ -36,7 +36,7 @@ We will need to load the following packages:
 - `tmap`: Thematic Mapping
 - `sp`: Package for providing classes for spatial data (points, lines, polygons and grids)
 
-The above packages `sf`, `tmap` & `sp`  should have been installed in the previous session(s). We will need to install a new package:
+The above packages `sf`, `tmap` & `sp`  should have been installed in previous sessions. We will need to install a new package:
 
 - `raster`: Raster/gridded data analysis and manipulation.
 - `spatialEco`: Spatial Analysis and Modelling Utilities package, which provides the user further functions for dealing with raster data.
@@ -63,7 +63,7 @@ There is evidence that indicates that precipitation, temperature, population den
 - Suitability Mapping using Weighted Overlay Analysis
 - MCDA Mapping
 
-Let us begin loading the following list of raster files, each is a variable of interest:
+Let us begin loading the following raster files, each representing a variable of interest:
 
 - Raster: Mean Temperature in Kenya (1000m resolution) named `Kenya Mean Teperature.tif`
 - Raster: Normalized Difference Vegetation Index in Kenya (1000m resolution) named `Kenya NDVI.tif`
@@ -96,7 +96,7 @@ kenya_states <- st_read("Kenya_States_3857.shp")
 All shape file and raster data were in projected to the CRS: Spherical mercator 3857
 :::
 
-You can inspect each raster to know its dimension, extent, resolution and minimum and maximum values. Since are going to stack all the rasters together, you definitely want the: `dimension`, `extent` and `resolution` to be the same. If there's a slight difference the stack won't work.
+You can inspect each raster to know its dimension, extent, resolution and minimum and maximum values. Since we are going to stack all the rasters together, make sure the `dimension`, `extent` and `resolution` to be the same. The rasters must match for the stack to work.
 
 ```{r, eval=FALSE}
 # for instance temp and aridity
@@ -138,7 +138,7 @@ We have summarized these limits or thresholds in a table as follows:
 `Population Density` | > 0 (Inhabitants must exist source for blood meal)
 `NDVI` | > 0.5 (mild levels of vegetation)
 
-We should use the aforementioned thresholds to produce binary or Boolean maps using the above criteria. This means that the pixel values of each raster layer will be equal to `0` indicating that its an unsuitable condition for LF transmission, and `1` for suitable conditions for LF transmission. 
+We should use the aforementioned thresholds to produce binary or Boolean maps using the above criteria. This means that the pixel values of each raster layer will be equal to `0` indicating that it is an unsuitable condition for LF transmission, and `1` for suitable conditions for LF transmission.
 
 Let us reclassify each layer according to the above criteria, starting with temperature:
 
@@ -181,7 +181,7 @@ tm_shape(temp_recl) +
 knitr::include_graphics('images/general/week4/image2_1.png', error = FALSE) 
 ```
 
-Lets repeat the same steps for elevation to reclassify it's layer according to the given criteria:
+Let's repeat the same steps for elevation to reclassify its layer according to the given criteria:
 
 ```{r, eval=FALSE}
 # reclassify elevation as a binary or Boolean layer

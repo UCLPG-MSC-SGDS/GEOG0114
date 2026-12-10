@@ -6,7 +6,7 @@ title: "Reading List for GEOG0114"
 knitr::include_graphics('images/general/recommended_books.png')
 ```
 
-If you are having problems securing one or any of these recommended books from the UCL library or elsewhere. You can access PDF versions [**HERE**](https://drive.google.com/drive/folders/14IfboqBZu4TSfN9ZPefXHD3SivkD6m_m?usp=sharing) 
+If you have difficulty finding any of the recommended books through the UCL Library or elsewhere, you can access PDF versions [**HERE**](https://drive.google.com/drive/folders/14IfboqBZu4TSfN9ZPefXHD3SivkD6m_m?usp=sharing)
 
 ## Spatial analysis for data science {-}
 

@@ -8,17 +8,17 @@ The goal for this week’s session is to introduce you to the various and most c
 
 ### Learning outcomes
 
-Understanding spatial properties, relationships and how they are used within spatial operations are the building blocks to spatial data processing and analysis. This tutorial takes you through a simple approach to measuring greenspace access for schools in London, using geometric operations as the main methods for processing and analysing your data. You will construct a buffer data set around our greenspace and determine whether nearby schools intersect with this buffer. We will first visualise our data as points to see if we can identify areas of high versus low access - and then aggregate the data to the ward level for potential further use within analysis with statistical data, such as census information.
+Understanding spatial properties, relationships and how they are used in spatial operations is fundamental to spatial data processing and analysis. This tutorial takes you through a simple approach to measuring greenspace access for schools in London, using geometric operations as the main methods for processing and analysing your data. You will construct a buffer data set around our greenspace and determine whether nearby schools intersect with this buffer. We will first visualise our data as points to see if we can identify areas of high versus low access - and then aggregate the data to the ward level for potential further use within analysis with statistical data, such as census information.
 
 ### Getting started {#getting_started_w03}
 
-To enable the efficient, repeatable and reproducible functionality of our work, we will use R-Studio's ability to create and host code as a script. Before we do anything therefore, we will need to create a new R script: **File** > **New File** > **R Script**
+To enable the efficient, repeatable and reproducible functionality of our work, we will use RStudio's ability to create and host code as a script. Before we do anything we will therefore need to create a new R script: **File** > **New File** > **R Script**
 
 Let's go ahead and save our script now, so we know it's stored in our system - and in the future, we only need to remind ourselves to complete a quick save (e.g. `cmd` + `s` (mac) / `ctrl` + `s` (windows)).
 
 ### Datasets & setting up the work directory 
 
-Before you begin, if you have not done so already, please make sure to download all data by [**clicking here**](https://github.com/UCLPG-MSC-SGDS/GEOG0114/raw/main/Week%202%20-%20Dataset.zip). Create a sub folder called "**Week 2**" within your "**GEOG0114**" folder stored in the desktop of your personal computer. Make sure to extract all data from the downloaded zip folder and store it into "**Week 2**" folder. Use your newly open R script and set the work directory to **Week 2's** folder.
+Before you begin, if you have not done so already, please make sure to download all data by [**clicking here**](https://github.com/UCLPG-MSC-SGDS/GEOG0114/raw/main/Week%202%20-%20Dataset.zip). Create a sub folder called "**Week 2**" within your "**GEOG0114**" folder stored on the desktop of your personal computer. Make sure to extract the files from the downloaded ZIP archive into the "**Week 2**" folder. Use your newly open R script and set the working directory to **Week 2's** folder.
 
 For Windows, the code for setting the work directory will be:
 
@@ -39,7 +39,7 @@ We will need to load the following packages:
 - `sf`: Simple Features
 - `tmap`: Thematic Mapping
 
-The above packages `sf` and `tmap` should have been installed previously in the last session. Therefore, we do not have to install them again, we only need to activate them using the `library()` function. There will be some new packages we need to install:
+The above packages `sf` and `tmap` should have been installed in the previous session. Therefore, we do not have to install them again. We only need to activate them using the `library()` function. There will be some new packages we need to install:
 
 - `tidyverse`: this library is a efficient coding style in RStudio. It allows the use of a pipe function (`%>%`), among other things, within our work and enables more efficient programming.
 - `units`: this library provide functions that support the conversion of measurement units in R vectors, matrices and arrays, and among other thing, the simplification of units.
@@ -61,13 +61,13 @@ library("tmap")
 
 ## Case study {#case_study_w03}
 
-Recent research ([Bijnens *et al.* 2020](https://doi.org/10.1371/journal.pmed.1003213)) has shown that children brought up in proximity to greenspace have a higher IQ and fewer behavioral problems, irrespective of socio-economic background. In our analysis today, we will look to understand whether there are geographical patterns to schools that have high versus low access of greenspace and where a lack of greenspace needs to be addressed in London. In this practical we will try to quantify these visual patterns we may observe and find out which schools are within **400 metres** of greenspace that is larger than 50,000 square meters. We then calculate for each ward the percentage of schools that have access to a large greenspace.
+Recent research ([Bijnens *et al.* 2020](https://doi.org/10.1371/journal.pmed.1003213)) has shown that children brought up in proximity to greenspace have a higher IQ and fewer behavioural problems, irrespective of socio-economic background. In our analysis today, we will look to understand whether there are geographical patterns to schools that have high versus low access of greenspace and where a lack of greenspace needs to be addressed in London. In this practical we will try to quantify these visual patterns we may observe and find out which schools are within **400 metres** of greenspace that is larger than 50,000 square meters. We then calculate for each ward the percentage of schools that have access to a large greenspace.
 
-## Loading our data sets for case study {#loading_data_w03}
+## Loading our datasets for case study {#loading_data_w03}
 
-For this analysis we have three different data sets available: schools in London, greenspace in London (split into two separate data sets), and wards (an administrative geography) in London. All three of our data sets are provided as shapefiles which will make working with the data relatively straight-forward (e.g. even for our point data, the schools, we do not need to convert them from  a `csv` as we often find with this type of data). **But** we'll need to do quite a few steps of processing to get our final data set.
+For this analysis we have three different datasets available: schools in London, greenspace in London (split into two separate datasets), and wards (an administrative geography) in London. All three of our datasets are provided as shapefiles which will make working with the data relatively straight-forward (e.g. even for our point data, the schools, we do not need to convert them from  a `csv` as we often find with this type of data). **But** we'll need to do quite a few steps of processing to get our final data set.
 
-Let's go ahead and load our three variables - we will use the `sf` library `st_read()` command to load our data sets into variables for use within our code:
+Let's go ahead and load our three variables - we will use the `sf` library `st_read()` command to load our datasets into variables for use within our code:
 
 ```{r eval=FALSE}
 # load london schools shapefile
@@ -89,7 +89,7 @@ Now we have our data loaded as variables, we're ready to start processing! In sp
 
 ### Reprojecting
 
-When you loaded your data sets in the above step, you may have notice that in the console additional information about the data set is printed - this includes the metadata on the data set's Coordinate Reference System! As a result, it is quite easy to simply scroll the terminal to check the CRS for each data set - which as you'll see, all the data sets bar the school are using EPSG 27700, which is the code for British National Grid, whereas our schools data set shows 3857, the code for Web Mercator. That means we need to start with our *london_schools* variable - as we know that this is the only data set currently in the wrong projection instead of using British National Grid. 
+When you loaded your datasets in the previous step, you may have noticed that in the console additional information about the data set is printed - this includes the metadata on the dataset's coordinate reference system! As a result, it is quite easy to simply scroll the terminal to check the CRS for each data set - which as you'll see, all the datasets bar the school are using EPSG 27700, which is the code for British National Grid, whereas our schools data set shows 3857, the code for Web Mercator. That means we need to start with our *london_schools* variable - as we know that this is the only data set currently in the wrong projection instead of using British National Grid.
 
 To reproject our data set, we can use a function within the `sf` library, known as `st_transform()`. It is very simple to use - you only need to provide the function with the data set and the code for the new CRS you wish to use with the data. For now, we will simply store the result of this transformation as a new variable - but you could in the future, rewrite this code to use pipes to pipe this transformation when loading the data set.
 
@@ -121,7 +121,7 @@ tm_shape(london_schools_prj) +
 knitr::include_graphics('images/general/week2/image1_outline.png', error = FALSE) 
 ```
 
-As we can see, we indeed  have schools outside of our London wards - as a result, we want to remove those schools outside of this boundary. We will do this by first dissolving our ward file to create a more simplified shapefile for use as a "cookie-cutter".
+As we can see, we indeed  have schools outside of our London wards - as a result, we want to remove those schools outside of this boundary. We will do this by first dissolving our ward file to create a simpler shapefile for use as a "cookie-cutter".
 
 ### Dissolving
 
@@ -142,7 +142,7 @@ knitr::include_graphics('images/general/week2/image2_dissolved.png', error = FAL
 
 ### Subsetting
 
-Now we have our London outline, we can go ahead and clip our schools data set by our London outline. Whilst there is a clip function within the `sf` library, what we will do here is use a techinque known as spatial subsetting, which is more similar to *selecting by location*: we will subset our london schools data set by filtering out those that are not within the London Outline. This approach in R is much quicker than using the clip function - although deciding which approach to use is not only a question of speed but also how each function will affect the filtered data. When using a clip function, the function acts exactly like a cookie-cutter and will trim off any data that overlaps with the boundaries used. Conversely, when using a subsetting approach, if a data point or polygon overlaps on the boundary, it will still be included (depending on the *topological relationship* used) but in its entirety (i.e. no trimming!). 
+Now we have our London outline, we can go ahead and clip our schools data set by our London outline. Whilst there is a clip function within the `sf` library, what we will do here is use a technique known as spatial subsetting, which is more similar to *selecting by location*: we will subset our london schools data set by filtering out those that are not within the London Outline. This approach in R is much quicker than using the clip function - although deciding which approach to use is not only a question of speed but also how each function will affect the filtered data. When using a clip function, the function acts exactly like a cookie-cutter and will trim off any data that overlaps with the boundaries used. Conversely, when using a subsetting approach, if a data point or polygon overlaps on the boundary, it will still be included (depending on the *topological relationship* used) but in its entirety (i.e. no trimming!).
 
 As we're using point data, it is generally easier to use a **subset approach**. There are multiple ways and notations to conduct spatial subsetting within R: 
 
@@ -177,9 +177,9 @@ We should now see that our schools are all contained within our ward data set, s
 
 ### Unioning
 
-We've done a lot of processing so far to do with our schools and ward data, but now it's time for the greenspace data sets. If you look back at your code, you should remember that we have two data sets for our greenspace in London, which we now need to join together. This type of join is typically known as a **union** - and this is the type of tool you would want to look for across any GUI system. 
+We've done a lot of processing so far to do with our schools and ward data, but now it's time for the greenspace datasets. If you look back at your code, you should remember that we have two datasets for our greenspace in London, which we now need to join together. This type of join is typically known as a **union** - and this is the type of tool you would want to look for across any GUI system.
 
-When it comes to programming, however, in either R or python, there is a much simpler way of joining data sets - and that's simply copying over the records or observations from one variable into another - and the `base` library has a ready-to-go function for us to use, known as `rbind()`. This function allows you to 'bind' rows from one or more data sets together. This also works for `sf` objects.
+When it comes to programming, however, in either R or python, there is a much simpler way of joining datasets - and that's simply copying over the records or observations from one variable into another - and the `base` library has a ready-to-go function for us to use, known as `rbind()`. This function allows you to 'bind' rows from one or more datasets together. This also works for `sf` objects.
 
 ```{r eval=FALSE}
 # join greenspace data sets together
@@ -271,7 +271,7 @@ knitr::include_graphics('images/general/week2/image6_buffers.png', error = FALSE
 
 ## Greenspace in London
 
-Great, we are now ready to bring our two data sets together ready for analysis - and to do so, we'll use subsetting as well as the `st_intersects()` function, although with this one, we'll use it in two different ways!
+Great, we are now ready to bring our two datasets together ready for analysis - and to do so, we'll use subsetting as well as the `st_intersects()` function, although with this one, we'll use it in two different ways!
 
 Our first task is to identify those schools that have access to greenspace - and extract them to create a new variable for use within our final point-in-polygon count (i.e. how many schools within each ward has access to greenspace). As we know, we can subset our london_schools data set by our greenspace buffer quite easily using the subset approach:
 
@@ -342,7 +342,7 @@ knitr::include_graphics('images/general/week2/image8_gsrate1.png', error = FALSE
 
 We now have our final data set ready for analysis. Right now, we haven't introduced you to any statistical or spatial analysis techniques to fully analyse our data set - but instead, we can focus on what are data shows visually!
 
-The last step of any programming is to extract our variables into permanent data sets for use at a later time. You can at any point in this practical, extract a permanent data file for each of our variables. For now, we'll extract our new `london_wards` data set as we might want to use this in some additional analysis that we could look at next week or for our assessments at a later stage. The great thing about coding this up now, is that it will be easy to re-run all of this analysis and export any of the variables, again, at a later time!
+The last step of any programming is to extract our variables into permanent datasets for use at a later time. You can at any point in this practical, extract a permanent data file for each of our variables. For now, we'll extract our new `london_wards` data set as we might want to use this in some additional analysis that we could look at next week or for our assessments at a later stage. The great thing about coding this up now, is that it will be easy to re-run all of this analysis and export any of the variables, again, at a later time!
 
 ```{r eval=FALSE}
 # write
@@ -419,7 +419,7 @@ Have a go at these questions before revealing the solution codes and output belo
 <details><summary>**Click here to see solution code:**</summary>
 
 ```{r set_up_path_GEOG0114_wk1, include = FALSE}
-knitr::opts_knit$set(root.dir = "~/Documents/Websites/GEOG0114/all_datasets/Week 2 - Homework Dataset")
+knitr::opts_knit$set(root.dir = normalizePath("all_datasets/Week 2 - Homework Dataset", mustWork = TRUE))
 knitr::opts_chunk$set(cache = FALSE)
 ```
 

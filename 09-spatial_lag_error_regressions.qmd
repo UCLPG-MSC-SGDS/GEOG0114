@@ -4,11 +4,11 @@ title: "Week 9: Spatial Lag & Error Regression"
 
 # Introduction
 
-This session builds on the techniques taught in week 3's tutorials focused on spatial dependence & spatial autocorrelation. Today, you will learn how to build spatially-based regression models for dealing with spatial autocorrelation whenever you want to determine relationship between an outcome and other independent variables. These are known as **Spatial Lag** or **Spatial Error** regression models. 
+This session builds on the techniques taught in the Week 3 tutorials on spatial dependence and spatial autocorrelation. Today, you will learn how to build spatial regression models for dealing with spatial autocorrelation whenever you want to determine the relationship between an outcome and other independent variables. These are known as **Spatial Lag** or **Spatial Error** regression models.
 
 ## Learning objective
 
-In this exercise, we will be using London's Lower Super Output Area (LSOA) data from 2015 pertained to house prices (as a dependent variable), and assessing it's relationship with public transport accessibility (PTA), average income and socioeconomic deprivation (IMD) as independent variables while accounting for spatial autocorrelation.
+In this exercise, we will be using London's Lower Super Output Area (LSOA) data on house prices from 2015 (as a dependent variable), and assessing their relationship with public transport accessibility (PTA), average income and socioeconomic deprivation (IMD) as independent variables while accounting for spatial autocorrelation.
 
 We will implement three models:
 
@@ -18,7 +18,7 @@ We will implement three models:
 
 ## Datasets & setting up the work directory 
 
-Before you begin do make sure to download all data by [**clicking here**](https://github.com/UCLPG-MSC-SGDS/GEOG0114/raw/main/Week%209%20-%20Dataset.zip). Create a folder on called "**Week 9**" within your "**GEOG0114**" folder stored in the desktop of your personal computer. Make sure to extract all data from the zip folder and store it into "**Week 9**" folder. Open a new R script and set the work directory to **Week 9's** folder.
+Before you begin, download the data by [**clicking here**](https://github.com/UCLPG-MSC-SGDS/GEOG0114/raw/main/Week%209%20-%20Dataset.zip). Create a folder called "**Week 9**" within your "**GEOG0114**" folder stored on the desktop of your personal computer. Make sure to extract the files from the ZIP archive into the "**Week 9**" folder. Open a new R script and set the working directory to **Week 9's** folder.
 
 For Windows, the work directory will be:
 
@@ -49,7 +49,7 @@ library("spdep")
 library("sp")
 ```
 
-The above packages `sf`, `tmap`, `spdep` & `sp` should have been installed in the previous session(s). 
+The above packages `sf`, `tmap`, `spdep` & `sp` should have been installed in previous sessions.
 
 We will need to install the following packages:
 
@@ -85,7 +85,7 @@ datafile <- read.csv(file = "London LSOA 2015 data.csv", header = TRUE, sep = ",
 |
 
 The above data were sourced from the [**London DATASTORE**](https://data.london.gov.uk/dataset/). Next, we import the 
-shape files for London (i.e., LSOA- and Borough-level):
+shapefiles for London (i.e., LSOA- and Borough-level):
 
 - London LSOA shape file: `London LSOA Areas.shp`
 - London Borough shape file: `London Borough Areas.shp`
@@ -117,14 +117,14 @@ knitr::include_graphics('images/general/week10/Tab1-image1.png', error = FALSE)
 
 ### Reporting basic summary statistical measures
 
-For any statistical & spatial analysis its always useful to conduct some descriptive analysis of your dataset. You can 
+For statistical and spatial analysis, it is always useful to conduct some descriptive analysis of your dataset. You can
 obtain basic summary measures using the `summary()` function which reports the overall result i.e., **minimum**, **maximum**, **median**, **mean**, **25th** and **75th** percentile values. For instance, we can report these estimates for the house price variable:
 
 ```{r, eval=FALSE}
 summary(datafile$AVEPRICE)
 ```
 
-We can see that the mean price across the LSOAs is `£528,509` with ranges from `£133,997` to `£5,751,342`. You can also report the standard deviation across all LSOAs using the `sd()` function. As you can see the result is large and estimated as `±£418,842.5`.
+We can see that the mean price across the LSOAs is `£528,509` and ranges from `£133,997` to `£5,751,342`. You can also report the standard deviation across all LSOAs using the `sd()` function. As you can see the result is large and estimated as `±£418,842.5`.
 
 ```{r, eval = FALSE}
 sd(datafile$AVEPRICE)
@@ -142,8 +142,8 @@ We have compiled some useful functions for reporting basic measures for descript
 
 ### Reporting the spatial distribution of our variables
 
-Now lets examine the spatial distribution for the house price. First, the LSOA data is stored in `datafile` which is just a 
-data frame object. We need to merge this to the spatial object `LSOAshp` before using the `tmap` functions. Lets create a 
+Now let's examine the spatial distribution for the house price. First, the LSOA data is stored in `datafile` which is just a
+data frame object. We need to merge this to the spatial object `LSOAshp` before using the `tmap` functions. Let's create a
 new spatial data frame and name it `spatialdatafile`  
 
 ```{r, eval=FALSE}
@@ -151,7 +151,7 @@ new spatial data frame and name it `spatialdatafile`
 spatialdatafile <- merge(LSOAshp, datafile, by.x = "LSOACODE", by.y = "LSOACODE")
 ```
 
-Lets now generate our first map to inspect the distribution of house prices. We can actually store a picture as an image object called `plot1`
+Let's now generate our first map to inspect the distribution of house prices. We can actually store a picture as an image object called `plot1`
 
 ```{r, eval = FALSE}
 plot1 <- tm_shape(spatialdatafile) +
@@ -227,17 +227,17 @@ other hand appears to have a negative correlation with house price. PTAs relatio
 ### Fitting a non-spatial Linear Regression on spatial data & checking the residuals
 
 Next, we are going to fit a linear regression where the response variable is `AVEPRICE` and the predictors are `AVEINCOME`, 
-`IMDSCORE` and `PTACAT`, and then extract the residuals from the model in order to test for spatial autocorrelation. When fitting a linear regression - we must test that the residuals have the following properties:
+`IMDSCORE` and `PTACAT`, and then extract the model residuals to test for spatial autocorrelation. When fitting a linear regression - we must test that the residuals have the following properties:
 
 - The residuals should exhibit a normal distribution. 
-- Residuals must be homoscedasticity and exhibit a constant random when plotted against the fitted prediction
+- Residuals must be homoscedastic and show a roughly constant spread when plotted against the fitted prediction
 - The residual should not deviate too much away from the index line in the `QQ-plot`. 
 
 :::{.callout-note}
 Things that can violate the above requirements are:
 
 - A skewed variable. It is best to transform using the `log10()` function, or in any scale that's justifiable to normalise it. if your data is skewed then do a transformation in the models since only care about the residuals. Note that there is no right or wrong when it comes to implementing the transformation, as long as the assumption for the residuals from a linear regression are not violated then all is fine.
-- If one of these characteristics are violated then its an indication that the data are not independent. This could possibly be due to some data artefact (i.e., a critical error in the data itself), or the residuals being correlated with each other.
+- If one of these assumptions is violated, it may indicate that the data are not independent. This could possibly be due to some data artefact (i.e., a critical error in the data itself), or the residuals being correlated with each other.
 - Presence of collinearity between residual points. Here, we should check first by mapping the residuals on a map to examine it's spatial patterns for clustering and testing it with the Moran's I test.
 :::
 
@@ -279,7 +279,7 @@ F-statistic:  6189 on 3 and 4964 DF,  p-value: < 2.2e-16
 The above results presented in the above table indicates the relationship between the dependent and independent variable. Under the column for `Estimate` reports the overall intercept and coefficients for each independent variable. The p-values for the estimates are reported under the column `Pr(>|t|)` which determines whether the relationship between the dependent and independent variables are statistically significant or not. 
 :::
 
-Lastly, the other two important pieces of information is the `Adjusted R-Squared` value and the model's `p-value` at the bottom. These tells us the performance of the model in general. The former tells you the percentage of variation explained in the house price when including `AVEINCOME`, `IMDSCORE`, `PTAINDEX` in the regression, while the latter informs us whether if this is significant or not.
+Lastly, the other two important pieces of information is the `Adjusted R-Squared` value and the model's `p-value` at the bottom. These tells us the performance of the model in general. The former tells you the percentage of variation explained in the house price when including `AVEINCOME`, `IMDSCORE`, `PTAINDEX` in the regression, while the latter informs us whether this is significant or not.
 
 **HOW TO INTERPRET RESULTS:** This is how we fully interpret the coefficients and model performance from the above table:
 
@@ -326,7 +326,7 @@ Notice the spatial patterning and clusters of the LSOAs and the over-prediction 
 or blue tones) and under-prediction (i.e., areas that positive residuals, or red tones). This visual inspection of the 
 residuals is telling you that spatial autocorrelation may be present here. This, however, would require a more formal test.
 
-Now, let's use the Moran's I test to confirm the presence of spatial autocorrelation. Recall week 3's lectures and computer labs session on spatial autocorrleation? Here, we create the spatial adjacency matrix and apply the Moran's I test on the `modelMLR` object using the `lm.morantest()` function.
+Now, let's use the Moran's I test to confirm the presence of spatial autocorrelation. We introduced spatial autocorrelation in the Week 3 lectures and computer practical. Here, we create the spatial adjacency matrix and apply the Moran's I test on the `modelMLR` object using the `lm.morantest()` function.
 
 ```{r eval=FALSE}
 #generate unique number for each row
@@ -361,7 +361,7 @@ You will notice we obtained a statistically significant value (i.e., p-value <`0
 
 ### Model formation for spatial lag or error models
 
-At this point, we will introduce two kinds of spatial regressions models that can address the issues of spatial autocorrelation. These models are similar in a sense that they all require the inclusion of a spatial weight matrix to account for the spatial configuration of the areas under investigation.
+At this point, we will introduce two kinds of spatial regression models that can address the issues of spatial autocorrelation. These models are similar in a sense that they all require the inclusion of a spatial weight matrix to account for the spatial configuration of the areas under investigation.
 
 - Spatial Lag Model lagged on the dependent variable
 - Spatial Error Model
@@ -390,7 +390,7 @@ The **Spatial Error Model**, on the other hand, incorporates spatial weight matr
 $$y =  + \beta_{0} + x_{1}\beta_{1} + x_{2}\beta_{2} + ...+ \lambda Wu +\epsilon$$
 </center>
 
-Here, we show you how to implement these two commonly used models to see which one better address the issue of spatial autocorrelation. But there are some important points:
+Here, we show you how to implement these two commonly used models to see which one better addresses the issue of spatial autocorrelation. But there are some important points:
 
 - When implementing these models, we want to ensure that the spatial autocorrelation are accounted for, and therefore, we 
 have to perform the Moran's I test again. Here, we want to make sure that it is lower than what we observed for the linear regression model.
@@ -401,13 +401,13 @@ estimate a quantity called `impacts` which we will use in the interpretation. **
 
 ### Spatial Lag Model lagged on the dependent variable
 
-A Spatial Lag Model on the dependent variable assumes that dependencies exist directly among the levels of the dependent variable. That is, the observed outcome in one primary location is affected by other outcomes in nearby or neighbouring locations. For instance, if we implement this model on the LSOA house price, we are assuming that the property prices in one LSOA is impacted by the property prices from nearby neighbouring LSOAs.
+A Spatial Lag Model on the dependent variable assumes that dependencies exist directly among the levels of the dependent variable. That is, the observed outcome at one location is affected by other outcomes in nearby or neighbouring locations. For instance, if we implement this model on the LSOA house price, we are assuming that the property prices in one LSOA is impacted by the property prices from nearby neighbouring LSOAs.
 
 We can perform this analysis in four steps:
 
 - Step 1: Fit the Spatial Lag Model with the dependent variable lagged using the `lagsarlm()` function.
 - Step 2: Use the `summary()` function to report the results. Here, we are interested in the $\rho$ parameter & 
-its p-value. Here, we also want to check if the model is appropriate than a non-spatial model - examine the AIC (for lag versus LM) 
+its p-value. Here, we also want to check whether the model is more appropriate than a non-spatial model - examine the AIC (for lag versus LM)
 and the one with the lowest AIC is the better model.
 - Step 3: Extract the residual lags for the model object and carry out a Moran's I test using `moran.mc()` to ensure that the statistic is less than what was obtained for the Moran's I test for the linear model. Use the `tmap` to examine its spatial patterning. 
 - Step 4: Interpretation of the parameters using the `impact()` function
@@ -537,7 +537,7 @@ value affects the errors of its neighbors).
 We essentially repeat the first 3 steps highlighted in section 3.2. for this analysis:
 
 - Step 1: Fit the Spatial Error Model using the `errorsarlm()` function.
-- Step 2: Use the `summary()` function to report the results for the $\lambda$ parameter and it's p-value to check if the model is appropriate than a non-spatial one. You can also check with the AIC. 
+- Step 2: Use the `summary()` function to report the results for the $\lambda$ parameter and it's p-value to check whether the model is more appropriate than a non-spatial one. You can also check with the AIC.
 - Step 3: Extract the residuals errors and carry out a Moran's I test using `moran.mc()` to ensure that the statistic is
 less than what was obtained for the Moran's I test for the linear model. Use the `tmap` to examine its spatial patterning.
 
@@ -568,7 +568,7 @@ moran.mc(spatialdatafile$RESID_SER, Residual_WeightMatrix, 1000, zero.policy = T
 ```
 
 :::{.callout-important}
-**INTERPRETATION**: The Moran's I from the original model was `0.4748`. Here, it is `-0.0579` which is negative and the lowest for the error model. On top of that there is no evidence of spatial autocorrelation since its p-value is not significant. Therefore, we can conclude that the spatial error model does address the issue of spatial autocorrelation in the residuals. Its a better model than the Linear regression and Lag model for exploring the relationship with those independent variables and accounting for spatial autocorrelation. This is also evidenced in the map output of the residual errors.
+**INTERPRETATION**: The Moran's I from the original model was `0.4748`. Here, it is `-0.0579` which is negative and the lowest for the error model. On top of that there is no evidence of spatial autocorrelation since its p-value is not significant. Therefore, we can conclude that the spatial error model does address the issue of spatial autocorrelation in the residuals. It is a better model than the Linear regression and Lag model for exploring the relationship with those independent variables and accounting for spatial autocorrelation. This is also evidenced in the map output of the residual errors.
 :::
 
 ```{r, eval = FALSE}

@@ -6,19 +6,19 @@ title: "Week 3: Spatial autocorrelation"
 
 This week, we focus on the first of two key properties of spatial data: spatial dependence. Spatial dependence is the idea that the observed value of a variable in one location is often dependent (to some degree) on the observed value of the same value in a nearby location. For spatial analysis, this dependence can be assessed and measured statistically by considering the level of spatial autocorrelation between values of a specific variable, observed in either different locations or between pairs of variables observed at the same location. Spatial autocorrelation occurs when these values are not independent of one another and instead cluster together across geographic space.
 
-A critical first step of spatial autocorrelation is to define the criteria under which a spatial unit (e.g. an areal or point unit) can be understood as a "neighbour" to another unit. As highlighted in previous weeks, spatial properties can often take on several meanings, and as a result, have an impact on the validity and accuracy of spatial analysis. This multiplicity also can be applied to the concept of spatial neighbours which can be defined through adjacency, contiguity or distance-based measures. As the specification of these criteria can impact the results, the definition followed therefore need to be grounded in particular theory that aims to represent the process and variable investigated. 
+A critical first step of spatial autocorrelation is to define the criteria under which a spatial unit (e.g. an areal or point unit) can be understood as a "neighbour" to another unit. As highlighted in previous weeks, spatial properties can often take on several meanings, and therefore have an impact on the validity and accuracy of spatial analysis. This multiplicity also can be applied to the concept of spatial neighbours which can be defined through adjacency, contiguity or distance-based measures. As the specification of these criteria can impact the results, the definition followed therefore need to be grounded in particular theory that aims to represent the process and variable investigated.
 
 ### Learning outcomes
 
-Understanding the notion that spatial dependence refers to the degree of spatial autocorrelation between independently measured values observed in geographical space. We will learn how to estimate global measures of spatial autocorrelation (e.g., Moran’s I) to provide a singular measure of spatial dependence. We will learn how Local indicators of spatial association (LISA) to perform a similar function but yield multiple location-specific measures of spatial dependence.
+Spatial dependence refers to the degree of spatial autocorrelation between values observed at different locations. We will learn how to estimate global measures of spatial autocorrelation (e.g., Moran’s I) to provide a singular measure of spatial dependence. We will learn how Local indicators of spatial association (LISA) to perform a similar function but yield multiple location-specific measures of spatial dependence.
 
 ### Getting started
 
-To enable the efficient, repeatable and reproducible functionality of our work, we will use R-Studio's ability to create and host code as a script. Before we do anything therefore, we will need to create a new R script: **File** > **New File** > **R Script**. Remember, you can save your script with the quick save shortcuts (e.g. `cmd` + `s` (mac) / `ctrl` + `s` (windows)).
+To enable the efficient, repeatable and reproducible functionality of our work, we will use RStudio's ability to create and host code as a script. Before we do anything therefore, we will need to create a new R script: **File** > **New File** > **R Script**. Remember, you can save your script with the quick save shortcuts (e.g. `cmd` + `s` (mac) / `ctrl` + `s` (windows)).
 
 ### Datasets & setting up the work directory 
 
-Before you begin, if you have not done so already, please make sure to download all data by [**clicking here**](https://github.com/UCLPG-MSC-SGDS/GEOG0114/raw/main/Week%203%20-%20Dataset.zip). Create a sub folder called "**Week 3**" within your "**GEOG0114**" folder stored in the desktop of your personal computer. Make sure to extract all data from the downloaded zip folder and store it into "**Week 3**" folder. Use your newly open R script and set the work directory to **Week 3's** folder.
+Before you begin, if you have not done so already, please make sure to download all data by [**clicking here**](https://github.com/UCLPG-MSC-SGDS/GEOG0114/raw/main/Week%203%20-%20Dataset.zip). Create a sub folder called "**Week 3**" within your "**GEOG0114**" folder stored on the desktop of your personal computer. Make sure to extract the files from the downloaded ZIP archive into the "**Week 3**" folder. Use your newly open R script and set the working directory to **Week 3's** folder.
 
 For Windows, the code for setting the work directory will be:
 
@@ -40,7 +40,7 @@ We will need to load the following packages from previous practicals:
 - `tmap`: Thematic Mapping
 - `tidyverse`: Contains a collection of packages to support efficient data managing
 
-The above packages `sf`, `tmap` and `tidyverse` should have been installed previously in the last session. Therefore, we do not have to install them again, we only need to activate them using the `library()` function. There will be some new packages we need to install:
+The above packages `sf`, `tmap` and `tidyverse` should have been installed in the previous session. Therefore, we do not have to install them again. We only need to activate them using the `library()` function. There will be some new packages we need to install:
 
 - `nngeo`: The `nngeo` package includes functions for spatial join of layers based on k-nearest neighbor relation between features
 - `spdep`: Provides access to a collection of functions to create spatial weights matrix objects from polygon contiguities, and testing spatial dependence
@@ -68,7 +68,7 @@ library("data.table")
 
 This week looks at spatial dependence and autocorrelation in detail, focusing on the different methods of assessment. As part of this, we look at the multiple methods to defining spatial neighbours and their suitability of use across different spatial phenomena – and how this approach is used to generate spatial weights for use within these spatial autocorrelation methods as well as their potential to generate spatially-explicit variables. 
 
-We put these learnings into practice through an analysis of spatial dependence of areal crime data, experimenting with the deployment of different neighbours and the impact of their analyses. For this practical we will look at the distribution of thefts from persons in the borough of Camden.
+We put these learnings into practice through an analysis of spatial dependence of areal crime data, experimenting with the deployment of different neighbours and the impact of their analyses. For this practical we will look at the distribution of thefts from the person in the borough of Camden.
 
 ### Neighbours
 
@@ -78,7 +78,7 @@ In raster data, variables are measured at regular spatial intervals (or interpol
 
 If you want to calculate the relative spatial relation of distributions, knowledge of what counts as a "neighbour" becomes useful. Neighbours can be neighbours due to euclidean distance (distance in space), or they can be due to shared relationships, like a shared boundary, or they can simply be the nearest neighbour, if there aren't many other vectors around. Depending on the variable you are measuring the appropriateness of neighbourhood calculation techniques can change.
 
-#### Loading our data sets
+#### Loading our datasets
 
 Now we have the data in the correct folders, we can load and plot the shape data.
 
@@ -119,7 +119,7 @@ The first way we are going to call something a neighbour is by using Euclidean d
 
 Let's call every output area with a centroid 500m or less away from the centroid of our chosen OA a neighbour:
 
-- we select only the the centroid of our chosen output area and all other areas (with `st_centroid()`)
+- we select only the centroid of our chosen output area and all other areas (with `st_centroid()`)
 - we set the maximum number of neighbours we want to find to "50" (with parameter `k`)
 - we set the maximum distance of calling an OA centroid a neigbour to "500" (with parameter `maxdist`)
 - we return a sparse matrix that tells us whether each OA is a neighbour or not (with parameter `sparse`)
@@ -178,7 +178,7 @@ st_queen <- function(a, b = a) st_relate(a, b, pattern = 'F***T****')
 ```
 :::
 
-Now that we've created the functions lets try them out.
+Now that we've created the functions let's try them out.
 
 **Queen**
 
@@ -216,7 +216,7 @@ Because the tolerance of the shared boundaries in the `st_rook()` pattern and th
 Now that we have found the different ways of finding neighbours we can consider how they relate to one another. There are two ways of looking at spatial autocorrelation:
 
 - **Global:** This is a way of creating a metric of how regularly or irregularly clustered the variables are over the entire area studied.
-- **Local:** This is the difference between an area and its neighbours. You would expect neighbours to be similar, but you can find exceptional places and results by seeing if places are quantifiably more like or dislike their neighbours than the average other place. 
+- **Local:** This is the difference between an area and its neighbours. You would expect neighbours to be similar, but you can find exceptional places and results by seeing if places are measurably more similar to or different from their neighbours than the average other place.
 
 But before we start that let's get into the data we are going to use! We'll be using personal theft data from around Camden. Our neighbourhood analysis of spatial autocorrelation should allow us to quantify the pattern of distribution of reported theft from persons in Camden in 2019.
 

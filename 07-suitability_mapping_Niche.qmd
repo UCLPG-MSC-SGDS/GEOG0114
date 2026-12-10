@@ -8,7 +8,7 @@ title: "Week 5: Ecological Niche Models"
 
 Last week, we described how knowledge-driven methods informed by expert opinion (often drawn from experience or literature) can be used to predict locations that are suitable (or favourable) for a specific outcome given a set of environmental factors, which in turn, can be outputted as a thematic raster map. Last week's approach uses a mixed (i.e., qualitative and quantitative) methodology through the use of **Overlay Mapping** and **Analytical Hierarchy Process (AHP)** for suitability mapping, and these approaches are used strictly when there are no point occurrence data. 
 
-This week, we are using distributional models, often term as either: **Ecological (or Environmental) Niche Models**, or **Environmental or Habitat Suitability Models**. These are quantitative methods that use occurrence data in conjunction with environmental data to make a correlative model of the environmental conditions that meet an outcome's environmental (or ecological) requirements, which in turn, can predict the relative suitability of habitat for that outcome. It has many applications in ecology, epidemiology, disaster risk reduction and social sciences. Today, we are going to use the **Maximum Entropy Model (MAXENT)** to infer zones for disaster hazards such as wildfires in California given a set of predictor variables (i.e, climate, vegetation, anthropogenic and socioeconomic risk factors which are raster).
+This week, we are using distributional models, often called **Ecological (or Environmental) Niche Models**, or **Environmental or Habitat Suitability Models**. These are quantitative methods that use occurrence data in conjunction with environmental data to make a correlative model of the environmental conditions that meet an outcome's environmental (or ecological) requirements, which in turn, can predict the relative suitability of habitat for that outcome. It has many applications in ecology, epidemiology, disaster risk reduction and social sciences. Today, we are going to use the **Maximum Entropy Model (MAXENT)** to infer zones for disaster hazards such as wildfires in California given a set of predictor variables (i.e, climate, vegetation, anthropogenic and socioeconomic risk factors which are raster).
 
 ### Learning outcomes 
 
@@ -21,7 +21,7 @@ We are going to learn the following steps:
 
 ### Datasets & setting up the work directory 
 
-Before you begin do make sure to download all data by [**clicking here**](https://github.com/UCLPG-MSC-SGDS/GEOG0114/raw/main/Week%205%20-%20Dataset.zip). Create a folder on called "**Week 5**" within your "**GEOG0114**" folder stored in the desktop of your personal computer. Make sure to extract all data from the zip folder and store it into "**Week 5**" folder. Open a new R script and set the work directory to **Week 5's** folder.
+Before you begin, download the data by [**clicking here**](https://github.com/UCLPG-MSC-SGDS/GEOG0114/raw/main/Week%205%20-%20Dataset.zip). Create a folder called "**Week 5**" within your "**GEOG0114**" folder stored on the desktop of your personal computer. Make sure to extract the files from the ZIP archive into the "**Week 5**" folder. Open a new R script and set the working directory to **Week 5's** folder.
 
 For Windows, the work directory will be:
 ```{r, eval = FALSE}
@@ -52,7 +52,7 @@ Next, we will need to load the following packages:
 - `spdep`: Access to spatial functions such `spsample()` needed for generating background points
 - `tmap`: Thematic Mapping
 
-The above packages `raster` `sf`, `sp`, `spdep` & `tmap` should have been installed in the previous session(s). However, we will need to install the following new package(s):
+The above packages `raster` `sf`, `sp`, `spdep` & `tmap` should have been installed in previous sessions. However, we will need to install the following new package(s):
 
 - `dismo`: Provides access to methods for niches distribution modelling in RStudio.
 - `rJava`: Low-level interface for Java. The `maxent()` function depends on this so it must be installed.
@@ -111,9 +111,9 @@ For **macOS M1/M2** users - please use the `Sys.setenv()` function to configure 
 
 We will be dealing with both point occurrence and raster data for this exercise. The point data are remote-sensed fire detection locations across the State of California during the summer period of 2018. We will be using predictor variables that are climatic (i.e., temperature, precipitation, dryness), environmental (vegetation and elevation) and other social-anthropogenic (socioeconomic deprivation) gridded raster data for California. 
 
-We will combine them into a **MAXENT** model in order to quantify the areas that are potential trigger points for wildfires, and whether these variables greatly influencing the risk of a fire hazard.
+We will combine them into a **MAXENT** model in order to quantify the areas that are potential trigger points for wildfires, and whether these variables strongly influence the risk of a fire hazard.
 
-Let us begin loading the following list of raster files, each is a variable of interest:
+Let us begin loading the following raster files, each representing a variable of interest:
 
 - Raster: Temperature named `California_temperature_summer_2018.tif`
 - Raster: Precipitation named `California_precipitation_summer_2018.tif`
@@ -154,7 +154,7 @@ california_fires <- read.csv("California_Fire_Summer_2018.csv")
 All shape file and raster data (5km resolution) were projected to the CRS: WGS84 4326.
 :::
 
-The occurrence data imported into RStudio is a data frame object. We will need to first convert the occurrence data from data frame to a spatial points object by declaring columns `longitude` and `latitude` corresponds to `x` and `y`, respectively, as well as specifying that it's CRS is `4326` (in Decimal Degrees). This can be done with `st_as_sf()` function.
+The occurrence data imported into RStudio is a data frame object. We will need to first convert the occurrence data from a data frame to a spatial points object by specifying that the columns `longitude` and `latitude` corresponds to `x` and `y`, respectively, as well as specifying that its CRS is `4326` (in Decimal Degrees). This can be done with `st_as_sf()` function.
 
 ```{r, eval=FALSE}
 # Convert to sf object
@@ -175,7 +175,7 @@ tm_shape(california_fires) +
 knitr::include_graphics('images/general/week5/image1_studyarea.png', error = FALSE) 
 ```
 
-Let us visualise the six predictor raster variables that will be used for the Niche modelling with MAXENT. Instead of visual each output individually - you can use `tmap_arrange()` to create a figure panel for the six images.
+Let us visualise the six predictor raster variables that will be used for the Niche modelling with MAXENT. To view the outputs together, you can use `tmap_arrange()` to create a figure panel for the six images.
 
 ```{r, eval=FALSE}
 # map object of temperature stored in m1
@@ -268,9 +268,9 @@ names(envCovariates) <- c("Temperature", "Precipitation", "Dryness", "NDVI", "El
 
 We need to prepare the background data. What is the background data? With Background data we are not attempting to guess point locations where an event is absent. Here, we are rather trying to characterise the environment of the study region. In this sense, background is the same, irrespective of where the point fire are found or not. Background data establishes the environmental domain of the study, whilst presence data should establish under which conditions a fire is more likely to be present than on average.
 
-In essence, we are creating a set of control points which we act as pseudo-absence. These are typically generated at random. There are several ways of performing this action using other functions such as `randomPoints()`, `sampleRandom` and many more. 
+In essence, we are creating a set of control points that act as pseudo-absence points. These are typically generated at random. There are several ways of performing this action using other functions such as `randomPoints()`, `sampleRandom` and many more.
 
-We are using the `spsample()` function because it allows the user to specify the boundary for which the background points (i.e., controls) should be randomly generated within. Twice the number of occurrence points are generated (the choice of twice is up to the user). For reproducibility in the random generation, we have set the `set.seed()` function to this `20000430`. 
+We are using the `spsample()` function because it allows the user to specify the boundary for which the background points (i.e., controls) should be randomly generated within. We generate twice as many background points as occurrence points (the choice of twice is up to the user). For reproducibility in the random generation, we have set the `set.seed()` function to this `20000430`.
 
 ```{r, eval=FALSE}
 # set the seed
@@ -681,7 +681,7 @@ Taylor, L. 2022. The social side of fire: assessing the inclusion of human socia
 
 ## Data Sources
 
-1. All shape files [Source: **California Open Data Portal**] [**Click Here**](https://data.ca.gov/dataset/ca-geographic-boundaries)
+1. All shapefiles [Source: **California Open Data Portal**] [**Click Here**](https://data.ca.gov/dataset/ca-geographic-boundaries)
 2. Global Wildfires detection points [Source: **Fire Information Resource Management System**] [**Click Here**](https://firms.modaps.eosdis.nasa.gov)
 3. Environmental data for temperature & precipitation [Source: **WorldClim**] [**Click Here**](https://www.worldclim.org)
 4. Socioeconomic vulnerability index (requires user login) [Source: **Socioeconomic Data and Applications Center (SEDAC)**] [**Click Here**](https://sedac.ciesin.columbia.edu)

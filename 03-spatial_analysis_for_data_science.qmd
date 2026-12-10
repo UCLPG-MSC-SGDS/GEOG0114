@@ -4,11 +4,11 @@ title: "Week 1: Spatial analysis for data sciences"
 
 ## Introduction
 
-The goal for this week’s session is to get you started with using RStudio, and being familiar with its environment. The session aims to introduce you to the basic programming etiquette, as well as building confidence for using RStudio as a GIS tool. At the end of this session, you should be able to perform some basic data managing tasks as well as generate a simple choropleth map in RStudio.
+The goal for this week’s session is to help you get started with RStudio and become familiar with its environment. The session aims to introduce you to the basic programming etiquette, and help you build confidence in using RStudio as a GIS tool. At the end of this session, you should be able to perform basic data management tasks as well as generate a simple choropleth map in RStudio.
 
 ### Learning outcomes
 
-The first task includes getting you started with RStudio by installing the needed software(s) (i.e., **RStudio** and **R**) on to your personal laptop, and becoming familiar with its environment and panels. We will begin a soft introduction on the basics of managing data in RStudio. This includes learning how to create various objects in RStudio such as **vector** and **data frame** objects. The crucial part of this session we be to know how to the set working directories as well as import your dataset in RStudio. Finally, we will learn how to perform the basic visualisation of spatial data in RStudio.    
+The first task includes getting you started with RStudio by installing the required software (i.e., **RStudio** and **R**) on your laptop, and becoming familiar with its environment and panels. We will begin a brief introduction to the basics of managing data in RStudio. This includes learning how to create various objects in RStudio such as **vector** and **data frame** objects. The crucial part of this session we be to know how to the set working directories as well as import your dataset in RStudio. Finally, we will learn how to perform the basic visualisation of spatial data in RStudio.
 
 Let us begin.
 
@@ -20,20 +20,20 @@ You should by now have opened RStudio on your laptop. When opening RStudio for t
 knitr::include_graphics('images/general/week1/image2_panels.png', error = FALSE) 
 ```
 
-- **Panel 1**: The **Console** lets the user type in R-codes to perform quick commands and basic calculations.
-- **Panel 2**: The **Environments** lets the user see which datasets, spatial objects and other files are currently stored in RStudio’s memory
-- **Panel 3**: Under the **File** tab, it lets the user access other folders stored in the computer to open datasets. Under the **Help** tab, it also allows the user to view the help menu for codes and commands. Finally, under the **Plots** tab, the user can perusal his/her generated plots (e.g., histogram, scatterplot, maps etc.).
+- **Panel 1**: The **Console** lets the user type R code to perform quick commands and basic calculations.
+- **Panel 2**: The **Environment** pane lets the user see which datasets, spatial objects and other files are currently stored in RStudio’s memory
+- **Panel 3**: Under the **File** tab, it lets the user access other folders stored in the computer to open datasets. Under the **Help** tab, it also allows the user to view the help menu for codes and commands. Finally, under the **Plots** tab, the user can view their generated plots (e.g., histogram, scatterplot, maps etc.).
 
-The above section is the **Menu Bar**. You can access other functions for saving, editing, and opening a new **Script File** for writing codes. Opening a new **Script File** will reveal a fourth panel above the **Console**.
+The **Menu Bar** is at the top of the window. You can access other functions for saving, editing, and opening a new **Script File** for writing code. Opening a new **Script File** will reveal a fourth panel above the **Console**.
 
 You can open a **Script File** by:
 
-1. Clicking on the **File** tab listed inside the **Menu Bar**. A scroll down bar will reveal itself. Here, you can scroll to the section that says **New File**.
+1. Clicking on the **File** tab listed inside the **Menu Bar**. A drop-down menu will appear. Here, you can scroll to the section that says **New File**.
 
 2. Under **New File**, click on **R Script**. This should open a new Script File titled “**Untitled 1**”. 
 
 <div class="note">
-**Important Notes:** Throughout the course, and in all practical tutorials, you will be encouraged to use an R Script for collating and saving the codes you have written for carrying out spatial analysis. However, we will start writing codes in a script later when we reach to section 1.3 of this tutorial. For now, let us start with the absolute basics, which is interacting with the R Console and using it as a basic calculator for typing simple code.
+**Important Notes:** Throughout the course, and in all practical tutorials, you will be encouraged to use an R Script for collating and saving the code you have written for carrying out spatial analysis. However, we will start writing code in a script later when we reach section 1.3 of this tutorial. For now, let us start with the absolute basics, which is interacting with the R Console and using it as a basic calculator for typing simple code.
 </div>
 
 ### Using R Console as a Calculator
@@ -81,7 +81,7 @@ log(3)
 
 ### Creating basic objects and assigning values to it
 
-Now that we are familiar with using the console as a calculator. Let us build from this and learn one of the most important codes in RStudio which is called the **Assignment Operator**.
+Now that we have used the console as a calculator, let us learn how to store values using the **assignment operator**.
 
 This arrow symbol `<-` is called the **Assignment Operator**. It is typed by pressing the less than symbol key `<` followed by the hyphen symbol key `-`. It allows the user to assign values  to an **Object** in R.
 
@@ -89,7 +89,7 @@ This arrow symbol `<-` is called the **Assignment Operator**. It is typed by pre
 
 Another example, suppose we want to create a string object called `y` and assign it with some text `"Hello!"`. We do this typing `y <- "Hello!"`. When you enter `y` in console, it will return the text value `Hello`.
 
-Let us create the objects `a`,`b`, `c`, and `d` and assign them with numeric values. Perform the following by typing them inside the R Console window:
+Let us create the objects `a`,`b`, `c`, and `d` and assign numeric values to them. Perform the following by typing them inside the R Console window:
 
 ```{r, eval=FALSE}
 # Create an object called 'a' and assign the value 17 to it
@@ -113,7 +113,7 @@ d <- 8
 d
 ```
 
-Notice how the objects `a`, `b`, `c` and `d` and its value are stored in RStudio's environment panel. We can perform the following arithmetic operations with these object values:
+Notice that the objects `a`, `b`, `c` and `d` and their values are stored in RStudio's environment panel. We can perform the following arithmetic operations with these object values:
 
 ```{r, eval=FALSE}
 # type the following and return an answer
@@ -123,7 +123,7 @@ Notice how the objects `a`, `b`, `c` and `d` and its value are stored in RStudio
 (5*(a-c)/d)^2
 ```
 
-Let us create more objects but this time we will assign character string(s) to them. Please note that when typing a string of characters as data you will need to cover them with quotation marks `"..."`. For example, say we want to create a string object called `y` and assign it with some text `"Hello!"`. We do this by typing `y <- "Hello!"`.
+Let us create more objects, but this time we will assign character string(s) to them. Please note that when typing a string of characters as data you will need to enclose them in quotation marks `"..."`. For example, say we want to create a string object called `y` and assign it with some text `"Hello!"`. We do this by typing `y <- "Hello!"`.
 
 Try these examples of assigning the following character text to an object:
 
@@ -147,10 +147,10 @@ g
 
 We are now familiar with using the console and assigning values (i.e., numeric and string values) to objects. The parts covered here are the initial steps and building blocks for coding and creating datasets in RStudio. 
 
-Let us progress to section 1.3. Here is where the serious stuff start. We will learn the basics of managing data and some coding etiquette - this includes creating data frames, importing & exporting spreadsheets, setting up work directories, column manipulations and merging two data frames. Learning these basic tasks are key for managing data in RStudio.
+Let us progress to section 1.3. Here is where the serious work starts. We will learn the basics of managing data and some coding etiquette - this includes creating data frames, importing & exporting spreadsheets, setting up work directories, column manipulations and merging two data frames. Learning these basic tasks are key for managing data in RStudio.
 
 <div class="note">
-**Point of no return**: From here on out - let us open a script file and type codes there instead of the Console. We are getting serious now, we will never use the Console again.  
+**Point of no return**: From here on out - let us open a script file and type code there instead of the Console. We are getting serious now, we will never use the Console again.
 </div>
 
 ## Basics of managing data in RStudio
@@ -336,7 +336,7 @@ For Mac:
 Fire_data <- read.csv(file="/Users/accountName/Desktop/GEOG0114/Week 1/London_LSOA_FireHazards_2019.csv", header = TRUE, sep = ",")
 ```
 
-I do not recommend doing it this way. Just set the work directory with `setwd()` to make life easier for yourself.
+I do not recommend doing it this way. Just set the working directory with `setwd()` to make life easier for yourself.
 
 :::{.callout-important}
 The arguments used in `read.csv()` function – 1.) '`file =`' is a mandatory option where you quote the name of the file to be imported; 2.) '`header = TRUE`' option is set to `TRUE` which is telling RStudio that the file that is about to be imported has column names on the first row so it should not treat as observations; and 3.) '`sep = ","` ' we are telling RStudio that the format of the dataset is comma separated.
@@ -402,7 +402,7 @@ The arguments used in `merge.csv()`:
 3. `row.names =` this is an annoying argument! It will automatically index the dataset with unique row numbers by default if we do not specify `FALSE`! Since the data has its own unique identifiers (i.e., LSOA_code) we specify 'FALSE' to not perform this action of indexing
 :::
 
-Again, suppose if you did **NOT** set the work directory to your folder, you will have to type the whole path location to where you want the data to be exported which could be a hassle:
+Again, suppose if you did **NOT** set the working directory to your folder, you will have to type the whole path location to where you want the data to be exported which could be a hassle:
 
 For Windows:
 
@@ -416,7 +416,7 @@ For Mac:
 write.csv(Full_data, file = "/Users/accountName/Desktop/GEOG0114/Week 1/London_Fire_and_Deprivation_2019.csv", row.names = FALSE)
 ```
 
-Again, I do not recommend doing it this way. Just set the work directory with `setwd()` to make life easier for yourself and to avoid R calling you out for errors.
+Again, I do not recommend doing it this way. Just set the working directory with `setwd()` to make life easier for yourself and to avoid R calling you out for errors.
 
 Now that we have learned a lot of the basic things in RStudio – the stuff shown in **section 1.3** will be used quite a lot in future tutorials. Let us progress to the **section 1.4** where will start using RStudio as a GIS software. Here, we will create our first map to display the spatial distribution of socioeconomic deprivation using the `Full_data` data frame object.
 
@@ -631,7 +631,7 @@ Have a go at these questions before revealing the solution codes and output belo
 <details><summary>**Click here to see solution code:**</summary>
 
 ```{r set_up_path_GEOG0114_wk1, include = FALSE}
-knitr::opts_knit$set(root.dir = "/Users/anwarmusah/Documents/Websites/GEOG0114/all_datasets/Week 1 - Dataset")
+knitr::opts_knit$set(root.dir = normalizePath("all_datasets/Week 1 - Dataset", mustWork = TRUE))
 knitr::opts_chunk$set(cache = FALSE)
 ```
 

@@ -6,7 +6,7 @@ title: "Week 9: Spatial Bayesian Risk Modelling"
 
 This week's practical you will be introduced to spatial & spatiotemporal risk models for the quantification of the risk of experiencing discrete outcomes (e.g., disease, crime or disaster-related etc.) using R-INLA. 
 
-This exercise will focus on mosquito infestation data in Brazilian neighbourhoods in Campina Grande. Here, we will use a series of spatial models, within a Bayesian framework, to quantify the overall and area-specific risk of mosquito infestation in relation to a number of environmental drivers (i.e., temperature, precipitation and urbanisation) across neighbourhoods in Campina Grande.
+This exercise will focus on mosquito infestation data in Brazilian neighbourhoods in Campina Grande. Here, we will use a series of spatial models within a Bayesian framework to quantify the overall and area-specific risk of mosquito infestation in relation to a number of environmental drivers (i.e., temperature, precipitation and urbanisation) across neighbourhoods in Campina Grande.
 
 The chapter is in two parts:
 
@@ -17,7 +17,7 @@ Let's begin!
 
 ## Datasets & setting up the work directory 
 
-Before you begin do make sure to download all data by [**clicking here**](https://github.com/UCLPG-MSC-SGDS/GEOG0114/raw/main/Week%209%20-%20Dataset.zip). Create a folder on called "**Week 9**" within your "**GEOG0114**" folder stored in the desktop of your personal computer. Make sure to extract all data from the zip folder and store it into "**Week 9**" folder. Open a new R script and set the work directory to **Week 9's** folder.
+Before you begin, download the data by [**clicking here**](https://github.com/UCLPG-MSC-SGDS/GEOG0114/raw/main/Week%209%20-%20Dataset.zip). Create a folder called "**Week 9**" within your "**GEOG0114**" folder stored on the desktop of your personal computer. Make sure to extract the files from the ZIP archive into the "**Week 9**" folder. Open a new R script and set the working directory to **Week 9's** folder.
 
 For Windows, the work directory will be:
 
@@ -48,7 +48,7 @@ library("spdep")
 library("sp")
 ```
 
-The above packages `sf`, `tmap`, `spdep` & `sp` should have been installed in the previous session(s). We will need to install the following packages:
+The above packages `sf`, `tmap`, `spdep` & `sp` should have been installed in previous sessions. We will need to install the following packages:
 
 - `SpatialEpi`: provides functions for computing the expected number needed for the models in this exercise.
 - `INLA`: Package for performing a full Bayesian analysis using **Integrated Nested Laplace Approximation (INLA)**. It provides functions such as `inla()` to perform the spatial/spatiotemporal risk models.
@@ -99,7 +99,7 @@ knitr::include_graphics('images/general/week9_1/1_map_empty.png', error = FALSE)
 
 #### Expected numbers
 
-In order to estimate the risk of infestation, we will need to calculate the expected number of households from the reference population that potentially be infested - this is calculated from the denominators (i.e., reference population size i.e., total number of households within a neighbourhood) and the observed number of households identified to be infested.
+In order to estimate the risk of infestation, we will need to calculate the expected number of households from the reference population that could potentially be infested - this is calculated from the denominators (i.e., reference population size i.e., total number of households within a neighbourhood) and the observed number of households identified to be infested.
 
 We can use the `expected()` function to compute this for each neighbourhood:
 
@@ -110,7 +110,7 @@ Lira_2017_cross_sectional$Expected <- expected(
 	n.strata = 1)
 ```
 
-We are rounding the estimated expected numbers to a whole number:
+We are rounding the estimated expected numbers to whole numbers:
 
 ```{r, eval=FALSE}
 Lira_2017_cross_sectional$Expected <- round(Lira_2017_cross_sectional$Expected, .1)
@@ -118,7 +118,7 @@ Lira_2017_cross_sectional$Expected <- round(Lira_2017_cross_sectional$Expected, 
 
 #### Spatial joining
 
-Our records on mosquito infestation at the moment is a non-spatial data frame, we therefore need to merge the `Lira_2017_cross_sectional` object to the Campina Grande shape file. Let us call this new object `analysis_cross_data`:
+Our mosquito infestation records are stored in a non-spatial data frame, so we need to merge the `Lira_2017_cross_sectional` object to the Campina Grande shape file. Let us call this new object `analysis_cross_data`:
 
 ```{r, eval=FALSE}
 analysis_cross_data <- merge(campina_grande_neighbourhoods, 
@@ -129,7 +129,7 @@ analysis_cross_data <- merge(campina_grande_neighbourhoods,
 ```
 
 :::{.callout-note}
-Notice how the spatial join has been performed using 3-key columns. It is a 1-to-1 join based on three columns where we are being insanely strict to ensure the joining has been performed perfectly.
+Notice how the spatial join has been performed using 3-key columns. It is a one-to-one join that requires all three columns to match.
 :::
 
 #### Creating the adjacency matrix
@@ -186,9 +186,9 @@ $`Jardim Continental`
 [1] 11 16 17 28 39 41
 ```
 
-This shows the first 10 neighbourhoods in the list, and which neighbourhoods are sharing borders. You can cross-check the information with the map to ensure that the adjacency matrix is in order. This is just for sanity-checks!
+This shows the first 10 neighbourhoods in the list, and which neighbourhoods share borders. You can cross-check the information with the map to ensure that the adjacency matrix is in order. This is just for sanity-checks!
 
-We can now create the `adjacencyMatrix` object into readable graph structure for `inla()` function:
+We can now create the `adjacencyMatrix` object into a readable graph structure for `inla()` function:
 
 ```{r, eval=FALSE}
 nb2INLA("adjacencyObject.adj", adjacencyMatrix)
@@ -325,7 +325,7 @@ Render the extraction into a data frame:
 post_dist_beta <- data.frame(beta_temp, beta_prec, beta_urbn)
 ```
 
-We have the value (x) i.e., possible estimate for it relationship with infestation, and its plausibility (y). We need to further tidy this data frame up by renaming the columns accordingly:
+We have the value (x) i.e., possible estimate for its relationship with infestation, and its plausibility (y). We need to further tidy this data frame up by renaming the columns accordingly:
 
 ```{r, eval=FALSE}
 colnames(post_dist_beta)[1] <- "beta_temp_coef"

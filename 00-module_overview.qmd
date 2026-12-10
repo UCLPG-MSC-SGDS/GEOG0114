@@ -9,29 +9,29 @@ format: html
 knitr::include_graphics('images/general/intro_page_picture.jpeg') 
 ```
 
-Welcome to **GEOG0114: Principles of Spatial Analysis**, one of the core 1st term modules for this MSc programme ([**Social and Geographic Data Science**](https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/social-and-geographic-data-science-msc)). This module has been designed as an introduction to the core tenets and principles of spatial analysis. Here, you will learn the key concepts and spatial analytical methods, which are applicable to the domains of social science and geography.
+Welcome to **GEOG0114: Principles of Spatial Analysis**, one of the core first-term modules for this MSc programme ([**Social and Geographic Data Science**](https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/social-and-geographic-data-science-msc)). This module has been designed as an introduction to the core tenets and principles of spatial analysis. Here, you will learn the key concepts and spatial analytical methods, which are applicable to social science and geography.
 
 In the first three weeks, we will cover **Spatial analysis for data science**, **Graphical representation of spatial data** and **Spatial autocorrelation**.
 
-Afterwards, in week 4, 5 and 6, we will cover a variety of basic geostatistical techniques that require analysis of point and raster data - these include suitability mapping such as **Analytical Hierarchical Process (AHP)** and **Ecological Niche Modelling**; and then **Geostatistical analysis using Kriging**.
+Afterwards, in weeks 4, 5 and 6, we will cover a variety of basic geostatistical techniques that require analysis of point and raster data. These include suitability mapping with **Analytical Hierarchical Process (AHP)** and **Ecological Niche Modelling**, followed by **Geostatistical analysis using Kriging**.
 
-In weeks 7 and 8, we will explore specialised spatial analysis techniques, including **Geodemographics** for understanding the spatial distribution of population characteristics and **Accessibility Analysis** for evaluating access to services and opportunities, respectively
+In weeks 7 and 8, we will explore specialised spatial analysis techniques, including **Geodemographics** for understanding the spatial distribution of population characteristics and **Accessibility Analysis** for evaluating access to services and opportunities, respectively.
 
 Lastly, in weeks 9 and 10, we will learn specialised techniques for performing evidence-based spatial analysis on vector data (e.g., point, line and areal data), with a particular focus on identifying, quantifying and interpreting spatial relationships. These will include various families of spatial regression models, such as **Spatial Lag** and **Spatial Error models**, as well as **Geographically Weighted Regression (GWR)**, allowing us to examine both global and spatially varying relationships. All practical tutorials will be conducted in RStudio.
 
 ## Structure {.unnumbered}
 
-All lectures and computer practicals will be delivered in-person. All Lectures are held on **Monday from 01:00pm to 02:00pm** at the [**Room 304, Birkbeck Euston Road (373)**](https://maps.app.goo.gl/1cwci3SwYxFxbKFp8). All computer lab seminars are delivered on **Thursday from 03:00pm to 05:00pm** at the [**B07 Teal Room, Torrington Place 1-19**](https://maps.app.goo.gl/yj3iDkcVVLSaJWps9).
+All lectures and computer practicals will be delivered in person. All lectures are held on **Monday from 01:00pm to 02:00pm** at the [**Room 304, Birkbeck Euston Road (373)**](https://maps.app.goo.gl/1cwci3SwYxFxbKFp8). All computer lab seminars are delivered on **Thursday from 03:00pm to 05:00pm** at the [**B07 Teal Room, Torrington Place 1-19**](https://maps.app.goo.gl/yj3iDkcVVLSaJWps9).
 
 :::{.callout-important}
-Please bring your laptops with you to the computer practicals on Thursday
+Please bring your laptop to the computer practicals on Thursday.
 :::
 
 ## Moodle {.unnumbered}
 
-[**Moodle**](https://moodle.ucl.ac.uk/) is the central point of your learning experience for **GEOG0114**. Please use it on a regular basis to check for updates concerning the schedule for weekly topics, access to the practical materials and assessment. However, note that all lecture notes, videos, practical materials including reading lists and downloadable data sets will be hosted on this webpage.
+[**Moodle**](https://moodle.ucl.ac.uk/) is the central point of your learning experience for **GEOG0114**. Please use it on a regular basis to check for updates concerning the schedule for weekly topics, access to the practical materials and assessment. However, note that all lecture notes, videos, practical materials including reading lists and downloadable datasets will be hosted on this webpage.
 
-You can download the lecture notes and data sets for the practical lesson from the table below.
+You can download the lecture notes and datasets for the practical lesson from the table below.
 
 | **Week**        | **Downloads**   | **Topics**                            |
 |:----------------|:----------------|:--------------------------------------|
@@ -50,7 +50,7 @@ You can download the lecture notes and data sets for the practical lesson from t
 
 ## Contact for GEOG0114 {.unnumbered}
 
-Feel free to contact us via email for help, or book appointments for additional support if need be. We are based at UCL Department of Geography, [**North West Wing building**](https://www.ucl.ac.uk/maps/north-west-wing-building). Our contact information and office details are:
+Feel free to contact us via email for help, or book appointments for additional support if need be. We are based in the UCL Department of Geography, [**North West Wing building**](https://www.ucl.ac.uk/maps/north-west-wing-building). Our contact information and office details are:
 
 | **Name**              | **Email**               | **Room number**         |
 |-----------------------|-------------------------|-------------------------|
