@@ -1,6 +1,8 @@
 ---
 title: "Principles of Spatial Analysis (26/27)"
 format: html
+aliases:
+  - 00-module_overview.html
 ---
 
 # Welcome {.unnumbered}
