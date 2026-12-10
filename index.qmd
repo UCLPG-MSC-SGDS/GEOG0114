@@ -44,7 +44,7 @@ You can download the lecture notes and datasets for the practical lesson from th
 | 05 | [**Slides**](https://tinyurl.com/78ku6ser); [**Data**](https://tinyurl.com/4kue54yv) | Suitability mapping II |
 |    |                                                                                      | Reading Week |
 | 06 | [**Slides**](https://tinyurl.com/4vwnxwdm); [**Data**](https://tinyurl.com/5n8fkxm)  | Geostatistics using Kriging |
-| 07 |  																																										| [**Geostatistics using Kriging**](https://jtvandijk.github.io/GEOG0114/01-geodemographics.html) |
+| 07 |  																																										| [**Geodemographic Classification**](https://jtvandijk.github.io/GEOG0114/01-geodemographics.html) |
 | 08 |  																																										| [**Accessibility Analysis**](https://jtvandijk.github.io/GEOG0114/02-network.html) |
 | 09 | [**Slides**](https://tinyurl.com/hhx8rcx9); [**Data**](https://tinyurl.com/3z9eb3zn) | Spatial models I (Lag & Error Regression) |
 | 10 | [**Slides**](https://tinyurl.com/yc3rvn76);                                          | Spatial models II (Geographically Weighted Regression)|
