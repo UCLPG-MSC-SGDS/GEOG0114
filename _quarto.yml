@@ -59,8 +59,10 @@ website:
           - 08-geostatistics_kriging.qmd
       - section: "Spatial Models"
         contents:
-          - 09-spatial_lag_error_regressions.qmd
-          - 10-gwr_models.qmd
+          - text: "Week 9: Spatial Lag & Error Regression"
+            href: 09-spatial_lag_error_regressions.qmd
+          - text: "Week 10: Geographically Weighted Regression (GWR)"
+            href: 10-gwr_models.qmd
       - section: "Video Archive"
         contents:
           - 11-video_achives.qmd
