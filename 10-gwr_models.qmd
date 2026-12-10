@@ -1,5 +1,5 @@
 ---
-title: "Week 8: Geographically Weighted Regression (GWR)"
+title: "Week 10: Geographically Weighted Regression (GWR)"
 ---
 
 # Introduction

@@ -1,5 +1,5 @@
 ---
-title: "Week 7: Spatial Lag & Error Regression"
+title: "Week 9: Spatial Lag & Error Regression"
 ---
 
 # Introduction
@@ -18,18 +18,18 @@ We will implement three models:
 
 ## Datasets & setting up the work directory 
 
-Before you begin do make sure to download all data by [**clicking here**](https://github.com/UCLPG-MSC-SGDS/GEOG0114/raw/main/Week%209%20-%20Dataset.zip). Create a folder on called "**Week 7**" within your "**GEOG0114**" folder stored in the desktop of your personal computer. Make sure to extract all data from the zip folder and store it into "**Week 7**" folder. Open a new R script and set the work directory to **Week 7's** folder.
+Before you begin do make sure to download all data by [**clicking here**](https://github.com/UCLPG-MSC-SGDS/GEOG0114/raw/main/Week%209%20-%20Dataset.zip). Create a folder on called "**Week 9**" within your "**GEOG0114**" folder stored in the desktop of your personal computer. Make sure to extract all data from the zip folder and store it into "**Week 9**" folder. Open a new R script and set the work directory to **Week 9's** folder.
 
 For Windows, the work directory will be:
 
 ```{r, eval = FALSE}
-setwd("C:/Users/AccountName/Desktop/GEOG0114/Week 7")
+setwd("C:/Users/AccountName/Desktop/GEOG0114/Week 9")
 ```
 
 For MAC, the work directory will be:
 
 ```{r, eval = FALSE}
-setwd("/Users/AccountName/Desktop/GEOG0114/Week 7")
+setwd("/Users/AccountName/Desktop/GEOG0114/Week 9")
 ```
 
 ### Loading and installing packages
